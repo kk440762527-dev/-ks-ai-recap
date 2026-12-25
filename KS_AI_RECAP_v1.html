@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0f">
+<title>KS AI RECAP</title>
+<style>
+:root{--bg:#09090d;--panel:#15151d;--panel2:#20202b;--red:#e32636;--muted:#a7a7b5;--line:#30303c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0%,#351018 0,transparent 34%),var(--bg);color:#f7f7fb;font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:23px}.brand span{color:var(--red)}.tag{font-size:11px;color:#ffb4bc;border:1px solid #74303a;border-radius:99px;padding:6px 10px}
+h1{font-size:25px;line-height:1.35;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 20px}
+.card{background:linear-gradient(145deg,#191922,#111117);border:1px solid var(--line);border-radius:17px;padding:16px;margin:14px 0}
+.label{font-size:13px;font-weight:700;margin-bottom:9px;display:block}.hint{font-size:12px;color:var(--muted);line-height:1.6}
+input[type=file]{width:100%;padding:12px;background:var(--panel2);border:1px dashed #555565;border-radius:11px;color:#ddd}
+textarea{width:100%;min-height:170px;resize:vertical;background:#0c0c12;border:1px solid var(--line);border-radius:11px;color:#f5f5fa;padding:13px;font:14px/1.7 inherit;outline:none}
+textarea:focus,input:focus{border-color:var(--red)}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+button{border:0;border-radius:10px;padding:12px 15px;font-weight:750;background:var(--red);color:white;cursor:pointer;flex:1;min-width:120px}
+button.secondary{background:#292933;border:1px solid #41414d;color:#f2f2f6}
+button:active{transform:scale(.98)}
+.status{font-size:12px;color:#ffb4bc;margin-top:10px;min-height:18px}
+.note{border-left:3px solid var(--red);padding:10px 12px;background:#211319;border-radius:5px;color:#e8cbd0;font-size:12px;line-height:1.7}
+footer{text-align:center;color:#737381;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">KS <span>AI</span> RECAP</div><div class="tag">MY PERSONAL TOOL</div></div>
+  <h1>Movie Recap Workspace</h1>
+  <p class="sub">Subtitle ဖိုင်တင်ပါ၊ မူရင်းစာသားကို ပြင်ဆင်ပါ၊ ဘာသာပြန်ပြီးသားစာသားကို သိမ်းဆည်းပါ။</p>
+
+  <section class="card">
+    <label class="label" for="file">၁။ Subtitle ဖိုင်တင်ရန်</label>
+    <input id="file" type="file" accept=".txt,.srt,text/plain">
+    <p class="hint" id="fileInfo">TXT သို့မဟုတ် SRT ဖိုင်ကို ရွေးပါ။ ဖိုင်ကို သင့်ဖုန်းထဲမှာပဲ ဖတ်ပါမယ်။</p>
+    <div class="row"><button class="secondary" id="sample">နမူနာထည့်ရန်</button><button class="secondary" id="clear">ရှင်းလင်းရန်</button></div>
+    <div class="status" id="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <label class="label" for="source">၂။ မူရင်း Subtitle (English)</label>
+    <textarea id="source" placeholder="ဒီနေရာမှာ English subtitle ပေါ်လာပါမယ်။ ဖိုင်တင်နိုင်သလို စာသားကို တိုက်ရိုက်လည်း ကူးထည့်နိုင်ပါတယ်။"></textarea>
+    <div class="row"><button class="secondary" id="count">Block အရေအတွက် စစ်ရန်</button></div>
+    <div class="hint" id="countInfo">Block အရေအတွက် မစစ်ရသေးပါ။</div>
+  </section>
+
+  <section class="card">
+    <label class="label" for="translated">၃။ မြန်မာဘာသာပြန်စာသား</label>
+    <textarea id="translated" placeholder="AI ဘာသာပြန်ပြီးတဲ့စာသားကို ဒီနေရာမှာ ထည့်ပါ။ နောက်အဆင့်မှာ AI ဘာသာပြန်စနစ် ချိတ်ဆက်ပါမယ်။"></textarea>
+    <div class="row"><button id="copy">Copy စာသား</button><button id="download">TXT Download</button></div>
+    <div class="status" id="exportStatus" aria-live="polite"></div>
+  </section>
+
+  <div class="note"><b>မှတ်ချက်:</b> ဒီ Version က ဖိုင်ဖတ်ခြင်း၊ စာသားပြင်ခြင်း၊ Copy နှင့် Download လုပ်ခြင်းကို အလုပ်လုပ်စေပါတယ်။ AI အလိုအလျောက်ဘာသာပြန်ဖို့ Gemini သို့မဟုတ် အခြား AI API ချိတ်ဆက်မှုကို နောက်တစ်ဆင့်မှာ ထည့်ပါမယ်။</div>
+  <footer>KS AI RECAP · Version 1.0 · Made for Android</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const file=$('file'),source=$('source'),translated=$('translated');
+file.addEventListener('change',async()=>{
+ const f=file.files&&file.files[0]; if(!f)return;
+ if(f.size>15*1024*1024){$('status').textContent='ဖိုင်အရွယ်အစား 15MB ထက်ကြီးနေပါတယ်။ ပိုင်းပြီးတင်ပါ။';return;}
+ try{source.value=await f.text();$('fileInfo').textContent=`${f.name} · ${(f.size/1024).toFixed(1)} KB`;$('status').textContent='ဖိုင်ဖတ်ပြီးပါပြီ။';updateCount();}
+ catch(e){$('status').textContent='ဖိုင်ဖတ်မရပါ။ TXT သို့မဟုတ် SRT ကိုရွေးပါ။';}
+});
+function blocks(t){return t.trim()?t.trim().split(/\r?\n\s*\r?\n/).filter(x=>x.trim()):[]}
+function updateCount(){const b=blocks(source.value);$('countInfo').textContent=`တွေ့ရှိသော Block: ${b.length} ခု`;}
+$('count').onclick=updateCount;
+$('sample').onclick=()=>{source.value='1\n00:00:01,000 --> 00:00:03,000\nI have to find my little sister.\n\n2\n00:00:04,000 --> 00:00:06,000\nPlease wait for me!';updateCount();$('status').textContent='နမူနာ Subtitle ထည့်ပြီးပါပြီ။';};
+$('clear').onclick=()=>{file.value='';source.value='';translated.value='';$('fileInfo').textContent='TXT သို့မဟုတ် SRT ဖိုင်ကို ရွေးပါ။ ဖိုင်ကို သင့်ဖုန်းထဲမှာပဲ ဖတ်ပါမယ်။';$('status').textContent='';$('countInfo').textContent='Block အရေအတွက် မစစ်ရသေးပါ။';$('exportStatus').textContent='';};
+$('copy').onclick=async()=>{if(!translated.value.trim()){$('exportStatus').textContent='ကူးယူရန် စာသားမရှိသေးပါ။';return;}try{await navigator.clipboard.writeText(translated.value);$('exportStatus').textContent='ကူးယူပြီးပါပြီ။';}catch(e){translated.select();document.execCommand('copy');$('exportStatus').textContent='ကူးယူရန် ကြိုးစားပြီးပါပြီ။';}};
+$('download').onclick=()=>{if(!translated.value.trim()){$('exportStatus').textContent='Download လုပ်ရန် စာသားမရှိသေးပါ။';return;}const blob=new Blob([translated.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='KS_AI_RECAP_Burmese.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('exportStatus').textContent='Download စတင်လိုက်ပါပြီ။';};
+</script>
+</body>
+</html>
