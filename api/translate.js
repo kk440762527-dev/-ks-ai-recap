@@ -2,29 +2,41 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "POST method only" });
   }
+
   const key = process.env.GROQ_API_KEY;
-  if (!key) return res.status(500).json({ error: "GROQ_API_KEY မတွေ့ပါ။ Vercel Environment Variables ကိုစစ်ပါ။" });
+  if (!key) {
+    return res.status(500).json({ error: "GROQ_API_KEY မတွေ့ပါ။ Vercel Environment Variables ကိုစစ်ပါ။" });
+  }
 
   try {
-    const { text } = req.body || {};
+    const { text, sourceLanguage = "Auto Detect", targetLanguage = "မြန်မာ" } = req.body || {};
     if (typeof text !== "string" || !text.trim()) {
       return res.status(400).json({ error: "Subtitle စာသားမရှိပါ။" });
     }
     if (text.length > 45000) {
       return res.status(413).json({ error: "စာသားအရမ်းရှည်နေပါတယ်။ Subtitle ကို အပိုင်းခွဲပြီး စမ်းပါ။" });
     }
+    if (typeof targetLanguage !== "string" || !targetLanguage.trim()) {
+      return res.status(400).json({ error: "ဘာသာပြန်မယ့် ဘာသာစကားကို ရွေးပါ။" });
+    }
 
-    const system = `You are a professional English-to-Burmese subtitle dubbing translator.
-Translate every subtitle block faithfully into natural spoken Burmese.
+    const sourceInstruction = sourceLanguage === "Auto Detect"
+      ? "Detect the source language automatically from the subtitle content."
+      : `The source language is ${sourceLanguage}.`;
+
+    const system = `You are a professional multilingual subtitle and dialogue dubbing translator.
+Translate the supplied subtitle into ${targetLanguage}.
+${sourceInstruction}
+
 CRITICAL RULES:
-- This is direct character dialogue dubbing, NOT recap narration. Translate what the on-screen speaker says, preserving first-person wording when present.
+- Translate every subtitle block faithfully into natural, fluent spoken ${targetLanguage}.
+- This is direct character dialogue dubbing, NOT recap narration. Preserve the speaker's point of view, including first-person wording.
 - Keep every subtitle block, its exact block number, and exact timestamp line unchanged.
 - Do not omit, merge, split, reorder, or invent any blocks.
-- Keep character names and terms consistent.
+- Keep character names and terms consistent. Do not translate character names unless the target language convention requires it.
 - Translate only dialogue text. Preserve numbering, timestamps, formatting, and blank lines.
-- Use natural spoken Burmese, not formal literary Burmese.
-- Do not add explanations, speaker labels, or commentary.
-- Return ONLY the complete subtitle text.`;
+- Do not add explanations, speaker labels, summaries, or commentary.
+- Return ONLY the complete translated subtitle text.`;
 
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
@@ -49,7 +61,9 @@ CRITICAL RULES:
       });
     }
     const translation = result?.choices?.[0]?.message?.content;
-    if (!translation) return res.status(502).json({ error: "AI က စာသားမပြန်ပေးပါ။" });
+    if (!translation) {
+      return res.status(502).json({ error: "AI က စာသားမပြန်ပေးပါ။" });
+    }
     return res.status(200).json({ translation });
   } catch (err) {
     return res.status(500).json({ error: "Server error: " + (err.message || "unknown") });
