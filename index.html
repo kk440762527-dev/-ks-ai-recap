@@ -13,21 +13,24 @@ main{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-
 h1{font-size:25px;line-height:1.35;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 20px}
 .card{background:linear-gradient(145deg,#191922,#111117);border:1px solid var(--line);border-radius:17px;padding:16px;margin:14px 0}
 .label{font-size:13px;font-weight:700;margin-bottom:9px;display:block}.hint{font-size:12px;color:var(--muted);line-height:1.6}
-input[type=file]{width:100%;padding:12px;background:var(--panel2);border:1px dashed #555565;border-radius:11px;color:#ddd}
-textarea{width:100%;min-height:170px;resize:vertical;background:#0c0c12;border:1px solid var(--line);border-radius:11px;color:#f5f5fa;padding:13px;font:14px/1.7 inherit;outline:none}
-textarea:focus,input:focus{border-color:var(--red)}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
+input[type=file],select{width:100%;padding:12px;background:var(--panel2);border:1px solid #41414d;border-radius:11px;color:#f2f2f6;font:inherit}
+textarea{width:100%;min-height:170px;resize:vertical;background:#0c0c12;border:1px solid var(--line);border-radius:11px;color:#f5f5fa;padding:13px;font:14px/1.7 system-ui,"Noto Sans Myanmar",sans-serif}
+textarea:focus,input:focus,select:focus{border-color:var(--red);outline:none}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:11px}
 button{border:0;border-radius:10px;padding:12px 15px;font-weight:750;background:var(--red);color:white;cursor:pointer;flex:1;min-width:120px}
 button.secondary{background:#292933;border:1px solid #41414d;color:#f2f2f6}
 button:disabled{opacity:.55;cursor:wait}.status{font-size:12px;color:#ffb4bc;margin-top:10px;min-height:18px}
 .note{border-left:3px solid var(--red);padding:10px 12px;background:#211319;border-radius:5px;color:#e8cbd0;font-size:12px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}
 footer{text-align:center;color:#737381;font-size:11px;margin-top:25px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
 <main>
   <div class="top"><div class="brand">KS <span>AI</span> RECAP</div><div class="tag">MY PERSONAL TOOL</div></div>
   <h1>Movie Recap Workspace</h1>
-  <p class="sub">Subtitle ဖိုင်တင်ပါ၊ မူရင်းစာသားကို ပြင်ဆင်ပါ၊ မြန်မာဘာသာပြန်ပြီး သိမ်းဆည်းပါ။</p>
+  <p class="sub">ဘာသာစကားမျိုးစုံ Subtitle ဖိုင်တင်ပါ၊ မူရင်းစာသားကို ပြင်ဆင်ပါ၊ လိုချင်တဲ့ဘာသာစကားသို့ ဘာသာပြန်ပြီး သိမ်းဆည်းပါ။</p>
+
   <section class="card">
     <label class="label" for="file">၁။ Subtitle ဖိုင်တင်ရန်</label>
     <input id="file" type="file" accept=".txt,.srt,text/plain">
@@ -35,21 +38,52 @@ footer{text-align:center;color:#737381;font-size:11px;margin-top:25px}
     <div class="row"><button class="secondary" id="sample">နမူနာထည့်ရန်</button><button class="secondary" id="clear">ရှင်းလင်းရန်</button></div>
     <div class="status" id="status" aria-live="polite"></div>
   </section>
+
   <section class="card">
-    <label class="label" for="source">၂။ မူရင်း Subtitle (English)</label>
-    <textarea id="source" placeholder="English subtitle ကို ဒီနေရာမှာ ထည့်ပါ။"></textarea>
+    <div class="grid">
+      <div class="field">
+        <label class="label" for="sourceLanguage">၂။ မူရင်းဘာသာစကား</label>
+        <select id="sourceLanguage">
+          <option value="Auto Detect" selected>အလိုအလျောက် သိရှိရန် (Auto Detect)</option>
+          <option>English</option><option>Chinese (Simplified)</option><option>Chinese (Traditional)</option>
+          <option>Korean</option><option>Japanese</option><option>Thai</option><option>Spanish</option>
+          <option>French</option><option>German</option><option>Hindi</option><option>Arabic</option>
+          <option>Vietnamese</option><option>Indonesian</option><option>Malay</option><option>Portuguese</option>
+          <option>Russian</option><option>မြန်မာ</option><option>Other / အခြား</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="targetLanguage">၃။ ဘာသာပြန်မယ့် ဘာသာစကား</label>
+        <select id="targetLanguage">
+          <option selected>မြန်မာ</option><option>English</option><option>Chinese (Simplified)</option>
+          <option>Chinese (Traditional)</option><option>Korean</option><option>Japanese</option><option>Thai</option>
+          <option>Spanish</option><option>French</option><option>German</option><option>Hindi</option><option>Arabic</option>
+          <option>Vietnamese</option><option>Indonesian</option><option>Malay</option><option>Portuguese</option>
+          <option>Russian</option><option>Other / အခြား</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">မူရင်းဘာသာစကားကို မသိရင် Auto Detect ထားပါ။ “Other / အခြား” ကိုရွေးရင် ဘာသာစကားအမည်ကို အောက်မှာ ရေးနိုင်ပါတယ်။</p>
+    <input id="customLanguage" type="text" placeholder="အခြားဘာသာစကားအမည် (လိုအပ်မှသာ)" style="margin-top:8px">
+  </section>
+
+  <section class="card">
+    <label class="label" for="source">၄။ မူရင်း Subtitle စာသား</label>
+    <textarea id="source" placeholder="Subtitle စာသားကို ဒီနေရာမှာ ထည့်ပါ။"></textarea>
     <div class="row"><button class="secondary" id="count">Block အရေအတွက် စစ်ရန်</button></div>
     <div class="hint" id="countInfo">Block အရေအတွက် မစစ်ရသေးပါ။</div>
   </section>
+
   <section class="card">
-    <label class="label" for="translated">၃။ မြန်မာဘာသာပြန်စာသား</label>
+    <label class="label" for="translated">၅။ ဘာသာပြန်ရလဒ်</label>
     <textarea id="translated" placeholder="AI ဘာသာပြန်ရလဒ် ဒီနေရာမှာ ပေါ်လာပါမယ်။"></textarea>
     <div class="row"><button id="translate">AI နဲ့ ဘာသာပြန်မယ်</button></div>
     <div class="row"><button class="secondary" id="copy">Copy စာသား</button><button class="secondary" id="download">TXT Download</button></div>
     <div class="status" id="exportStatus" aria-live="polite"></div>
   </section>
-  <div class="note"><b>သတိ:</b> AI အသုံးပြုမှုမှာ Groq account quota/limits သက်ရောက်နိုင်ပါတယ်။ Subtitle block နံပါတ်နဲ့ timestamp တွေကို မပြောင်းဘဲ ထိန်းသိမ်းဖို့ စီစဉ်ထားပါတယ်။</div>
-  <footer>KS AI RECAP · Version 1.1 · Made for Android</footer>
+
+  <div class="note"><b>သတိ:</b> AI အသုံးပြုမှုမှာ Groq account quota/limits သက်ရောက်နိုင်ပါတယ်။ Subtitle block နံပါတ်၊ timestamp နဲ့ အစီအစဉ်တွေကို မပြောင်းဘဲ ထိန်းသိမ်းဖို့ ညွှန်ကြားထားပါတယ်။ အလွန်ရှည်တဲ့ဖိုင်တွေကို အပိုင်းခွဲတင်ရနိုင်ပါတယ်။</div>
+  <footer>KS AI RECAP · Multilingual Edition · Made for Android</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -58,19 +92,24 @@ file.addEventListener('change',async()=>{const f=file.files&&file.files[0];if(!f
 function blocks(t){return t.trim()?t.trim().split(/\r?\n\s*\r?\n/).filter(x=>x.trim()):[]}
 function updateCount(){const b=blocks(source.value);$('countInfo').textContent=`တွေ့ရှိသော Block: ${b.length} ခု`;}
 $('count').onclick=updateCount;
-$('sample').onclick=()=>{source.value='1\n00:00:01,000 --> 00:00:03,000\nI have to find my little sister.\n\n2\n00:00:04,000 --> 00:00:06,000\nPlease wait for me!';updateCount();$('status').textContent='နမူနာ Subtitle ထည့်ပြီးပါပြီ။';};
+$('sample').onclick=()=>{source.value='1\n00:00:01,000 --> 00:00:03,000\nI have to find my little sister.\n\n2\n00:00:04,000 --> 00:00:06,000\nPlease wait for me!';$('sourceLanguage').value='English';$('targetLanguage').value='မြန်မာ';updateCount();$('status').textContent='နမူနာ Subtitle ထည့်ပြီးပါပြီ။';};
 $('clear').onclick=()=>{file.value='';source.value='';translated.value='';$('fileInfo').textContent='TXT သို့မဟုတ် SRT ဖိုင်ကို ရွေးပါ။';$('status').textContent='';$('countInfo').textContent='Block အရေအတွက် မစစ်ရသေးပါ။';$('exportStatus').textContent='';};
 $('translate').onclick=async()=>{
  const input=source.value.trim();if(!input){$('exportStatus').textContent='အရင် Subtitle ဖိုင်တင်ပါ သို့မဟုတ် စာသားထည့်ပါ။';return;}
  const btn=$('translate');btn.disabled=true;translated.value='';$('exportStatus').textContent='AI ဘာသာပြန်နေပါတယ်။ ခဏစောင့်ပါ...';
+ const sourceLanguage=$('sourceLanguage').value;
+ const targetChoice=$('targetLanguage').value;
+ const custom=$('customLanguage').value.trim();
+ const targetLanguage=targetChoice==='Other / အခြား'?(custom||'Other'):targetChoice;
+ const sourceChoice=sourceLanguage==='Other / အခြား'?(custom||'Other'):sourceLanguage;
  try{
-   const res=await fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:input})});
+   const res=await fetch('/api/translate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:input,sourceLanguage:sourceChoice,targetLanguage})});
    const data=await res.json();if(!res.ok)throw new Error(data.error||'ဘာသာပြန်မအောင်မြင်ပါ။');
    translated.value=data.translation||'';$('exportStatus').textContent='ဘာသာပြန်ပြီးပါပြီ။ Block အရေအတွက်ကို ပြန်စစ်ပါ။';
  }catch(e){$('exportStatus').textContent='Error: '+e.message;}
  finally{btn.disabled=false;}
 };
 $('copy').onclick=async()=>{if(!translated.value.trim()){$('exportStatus').textContent='ကူးယူရန် စာသားမရှိသေးပါ။';return;}try{await navigator.clipboard.writeText(translated.value);$('exportStatus').textContent='ကူးယူပြီးပါပြီ။';}catch(e){translated.select();document.execCommand('copy');$('exportStatus').textContent='ကူးယူရန် ကြိုးစားပြီးပါပြီ။';}};
-$('download').onclick=()=>{if(!translated.value.trim()){$('exportStatus').textContent='Download လုပ်ရန် စာသားမရှိသေးပါ။';return;}const blob=new Blob([translated.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='KS_AI_RECAP_Burmese.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('exportStatus').textContent='Download စတင်လိုက်ပါပြီ။';};
+$('download').onclick=()=>{if(!translated.value.trim()){$('exportStatus').textContent='Download လုပ်ရန် စာသားမရှိသေးပါ။';return;}const blob=new Blob([translated.value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='KS_AI_RECAP_Translation.txt';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('exportStatus').textContent='Download စတင်လိုက်ပါပြီ။';};
 </script>
 </body></html>
